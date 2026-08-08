@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Result Management System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin-top: 8px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #162d6b;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            background: #f1f5ff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        #result h2 {
+            margin-top: 0;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            background: #1e3a8a;
+            color: white;
+            padding: 15px;
+            margin-top: 40px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Result Management System</h1>
+        <p>Web Technology Project</p>
+    </header>
+
+
+    <div class="container">
+
+        <div class="box">
+
+            <h2>Student Details</h2>
+
+            <label>Roll Number</label>
+            <input type="text" id="rollNo" placeholder="Enter Roll Number">
+
+
+            <label>Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter Student Name">
+
+
+            <label>Web Technology Marks</label>
+            <input type="number" id="web" min="0" max="100" placeholder="Enter marks">
+
+
+            <label>Java Marks</label>
+            <input type="number" id="java" min="0" max="100" placeholder="Enter marks">
+
+
+            <label>Python Marks</label>
+            <input type="number" id="python" min="0" max="100" placeholder="Enter marks">
+
+
+            <label>DBMS Marks</label>
+            <input type="number" id="dbms" min="0" max="100" placeholder="Enter marks">
+
+
+            <label>Computer Networks Marks</label>
+            <input type="number" id="cn" min="0" max="100" placeholder="Enter marks">
+
+
+            <button type="button" onclick="calculateResult()">
+                Calculate Result
+            </button>
+
+
+            <div id="result">
+
+                <h2>Student Result</h2>
+
+                <p>
+                    <strong>Roll Number:</strong>
+                    <span id="showRoll"></span>
+                </p>
+
+                <p>
+                    <strong>Student Name:</strong>
+                    <span id="showName"></span>
+                </p>
+
+                <p>
+                    <strong>Total Marks:</strong>
+                    <span id="showTotal"></span>
+                </p>
+
+                <p>
+                    <strong>Percentage:</strong>
+                    <span id="showPercentage"></span>
+                </p>
+
+                <p>
+                    <strong>Grade:</strong>
+                    <span id="showGrade"></span>
+                </p>
+
+                <p>
+                    <strong>Result:</strong>
+                    <span id="showResult"></span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        Student Result Management System © 2026
+    </footer>
+
+
+    <script>
+
+        function calculateResult() {
+
+            // Get values from input boxes
+
+            let rollNo = document.getElementById("rollNo").value.trim();
+
+            let studentName =
+                document.getElementById("studentName").value.trim();
+
+            let web =
+                Number(document.getElementById("web").value);
+
+            let java =
+                Number(document.getElementById("java").value);
+
+            let python =
+                Number(document.getElementById("python").value);
+
+            let dbms =
+                Number(document.getElementById("dbms").value);
+
+            let cn =
+                Number(document.getElementById("cn").value);
+
+
+            // Check student details
+
+            if (rollNo === "") {
+                alert("Please enter Roll Number.");
+                return;
+            }
+
+            if (studentName === "") {
+                alert("Please enter Student Name.");
+                return;
+            }
+
+
+            // Check marks
+
+            if (
+                web < 0 || web > 100 ||
+                java < 0 || java > 100 ||
+                python < 0 || python > 100 ||
+                dbms < 0 || dbms > 100 ||
+                cn < 0 || cn > 100
+            ) {
+
+                alert("Please enter marks between 0 and 100.");
+
+                return;
+            }
+
+
+            // Calculate total
+
+            let total = web + java + python + dbms + cn;
+
+
+            // Calculate percentage
+
+            let percentage = total / 5;
+
+
+            // Calculate grade
+
+            let grade;
+
+            if (percentage >= 90) {
+
+                grade = "A+";
+
+            } else if (percentage >= 80) {
+
+                grade = "A";
+
+            } else if (percentage >= 70) {
+
+                grade = "B";
+
+            } else if (percentage >= 60) {
+
+                grade = "C";
+
+            } else if (percentage >= 50) {
+
+                grade = "D";
+
+            } else {
+
+                grade = "F";
+
+            }
+
+
+            // Calculate PASS or FAIL
+
+            let result;
+
+            if (
+                web >= 35 &&
+                java >= 35 &&
+                python >= 35 &&
+                dbms >= 35 &&
+                cn >= 35
+            ) {
+
+                result = "PASS";
+
+            } else {
+
+                result = "FAIL";
+
+            }
+
+
+            // Display result
+
+            document.getElementById("showRoll").textContent =
+                rollNo;
+
+            document.getElementById("showName").textContent =
+                studentName;
+
+            document.getElementById("showTotal").textContent =
+                total + " / 500";
+
+            document.getElementById("showPercentage").textContent =
+                percentage.toFixed(2) + "%";
+
+            document.getElementById("showGrade").textContent =
+                grade;
+
+            document.getElementById("showResult").textContent =
+                result;
+
+
+            // Change result color
+
+            if (result === "PASS") {
+
+                document.getElementById("showResult").className =
+                    "pass";
+
+            } else {
+
+                document.getElementById("showResult").className =
+                    "fail";
+            }
+
+
+            // Show result box
+
+            document.getElementById("result").style.display =
+                "block";
+        }
+
+    </script>
+
+</body>
+</html>
